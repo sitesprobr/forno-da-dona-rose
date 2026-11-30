@@ -71,6 +71,11 @@
       color: #f3dca0; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
       box-shadow: 0 3px 10px rgba(0,0,0,.3);
     }
+    .aviso-entrega {
+      display: inline-block; margin: 10px auto 0; background: rgba(212,162,74,.14); border: 1px solid var(--gold);
+      color: #f3dca0; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 16px; max-width: 94%;
+      box-shadow: 0 3px 10px rgba(0,0,0,.25);
+    }
     .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent) }
 
@@ -110,6 +115,11 @@
     .pix .pix-titular { color: var(--ink); font-weight: 700; font-size: 14px; margin: 4px 0 2px }
     .pix .pix-aviso { color: var(--muted); font-size: 12.5px; margin-top: 8px }
 
+    .entrega { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
+    .entrega .ent-tit { font-family: 'Pacifico', cursive; font-size: 22px; color: var(--accent); margin: 0 0 8px }
+    .entrega p { margin: 5px 0; color: var(--ink); font-weight: 600; font-size: 14px }
+    .entrega .ent-free { color: #1f7a3d; font-weight: 800 }
+
     .mapa { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center; display: none }
     .mapa .mapa-tit { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--accent); margin: 0 0 4px }
     .mapa .mapa-end { color: var(--ink); font-weight: 700; font-size: 15px; margin: 0 0 12px }
@@ -144,6 +154,7 @@
     .drawer-dados { padding: 6px 20px 2px }
     .drawer-dados label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px; color: #e4f0da }
     .drawer-dados input { width: 100%; border: 1px solid rgba(212,162,74,.3); border-radius: 12px; background: #15532a; color: #fdf6ec; font: 500 15px inherit; padding: 11px }
+    .drawer-dados .dica { color: #d6e6cd; font-size: 12px; font-weight: 600; margin: 6px 0 0 }
     .drawer-rodape { padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(212,162,74,.22) }
     .drawer-rodape .btn { width: 100%; border: 0; border-radius: 999px; background: #25d366; color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
 
@@ -168,6 +179,7 @@
       <h1 class="titulo">🎄 Cardápio de Natal</h1>
       <p class="tag">Forno da Dona Rose • sabor caseiro feito com carinho</p>
       <div class="aviso-topo">🎁 Encomendas Abertas!</div>
+      <div class="aviso-entrega">🛵 Entrega grátis no mesmo bairro • Outros bairros: taxa a combinar no WhatsApp</div>
       <div class="divisor"></div>
     </header>
 
@@ -196,6 +208,12 @@
       </div>
       <p class="pix-titular" id="pix-titular"></p>
       <p class="pix-aviso">Após o Pix, mande o comprovante no WhatsApp para confirmar seu pedido.</p>
+    </div>
+
+    <div class="entrega">
+      <p class="ent-tit">🛵 Entrega</p>
+      <p><span class="ent-free">Grátis</span> para o mesmo bairro da loja 🎉</p>
+      <p>Para outros bairros, a taxa de entrega é combinada com a gente pelo WhatsApp 💬</p>
     </div>
 
     <div class="mapa" id="mapa-box">
@@ -227,6 +245,9 @@
       <input id="c-nome" type="text" placeholder="Nome completo">
       <label for="c-tel">Telefone / WhatsApp</label>
       <input id="c-tel" type="tel" placeholder="(00) 90000-0000">
+      <label for="c-end">Endereço de entrega (ou retirada)</label>
+      <input id="c-end" type="text" placeholder="Rua, número, bairro — ou 'vou retirar'">
+      <p class="dica">🛵 Entrega grátis no mesmo bairro. Outros bairros: taxa a combinar no WhatsApp.</p>
       <label for="c-obs">Observações (opcional)</label>
       <input id="c-obs" type="text" placeholder="Ex: data da retirada, forma de pagamento...">
     </div>
@@ -423,12 +444,13 @@
         var it = qty[k];
         lines.push("• " + it.n + "x " + it.nome + (it.sub ? " (" + it.sub + ")" : "") + " — " + fmt(it.n * it.preco));
       }
-      var nome = val("c-nome"), tel = val("c-tel"), obs = val("c-obs");
+      var nome = val("c-nome"), tel = val("c-tel"), end = val("c-end"), obs = val("c-obs");
       var t = totalItens();
       var msg = "Olá! Gostaria de encomendar pelo Cardápio de Natal do Forno da Dona Rose 🎄:\n" + lines.join("\n");
       msg += "\n\nTotal: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
+      if (end) msg += "\nEntrega/Retirada: " + end;
       if (obs) msg += "\nObservações: " + obs;
       if (PIX_CHAVE) msg += "\n\n💳 Pagamento via Pix\nChave: " + PIX_CHAVE + "\nTitular: " + PIX_TITULAR;
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
