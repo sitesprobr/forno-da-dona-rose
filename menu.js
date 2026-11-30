@@ -1,6 +1,6 @@
 var data = {
   carnesnatal: [
-    ["Ave Natalina Recheada e Decorada", "a partir de", 150],
+    ["Ave Natalina Recheada e Decorada", "a partir de", 140],
     ["Costela Bovina no Bafo", "por kg", 65],
     ["Pernil Suíno Assado", "a partir de", 90]
   ],
