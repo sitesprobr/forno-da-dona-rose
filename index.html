@@ -133,6 +133,11 @@
     .pix .pix-titular { color: var(--ink); font-weight: 700; font-size: 14px; margin: 4px 0 2px }
     .pix .pix-aviso { color: var(--muted); font-size: 12.5px; margin-top: 8px }
 
+    .pagamento { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
+    .pagamento .pag-tit { font-family: 'Pacifico', cursive; font-size: 22px; color: var(--accent); margin: 0 0 12px }
+    .pagamento .pag-opts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px }
+    .pagamento .pag-opt { display: inline-flex; align-items: center; gap: 7px; background: #f3e6d4; border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px }
+
     .entrega { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
     .entrega .ent-tit { font-family: 'Pacifico', cursive; font-size: 22px; color: var(--accent); margin: 0 0 8px }
     .entrega p { margin: 5px 0; color: var(--ink); font-weight: 600; font-size: 14px }
@@ -234,6 +239,15 @@
     <p class="cat-nota">Para acompanhar o pedido 🥤</p>
     <div id="refrigerantes"></div>
 
+    <div class="pagamento">
+      <p class="pag-tit">💳 Formas de Pagamento</p>
+      <div class="pag-opts">
+        <span class="pag-opt">💳 Cartão</span>
+        <span class="pag-opt">💵 Dinheiro</span>
+        <span class="pag-opt">📲 Pix</span>
+      </div>
+    </div>
+
     <div class="pix" id="pix-box">
       <p class="pix-tit">💳 Pagamento via Pix</p>
       <p class="pix-sub">Faça o pedido, copie a chave e envie o comprovante no WhatsApp ✨</p>
@@ -283,8 +297,10 @@
       <label for="c-end">Endereço de entrega (ou retirada)</label>
       <input id="c-end" type="text" placeholder="Rua, número, bairro — ou 'vou retirar'">
       <p class="dica">🛵 Entrega grátis no mesmo bairro. Outros bairros: taxa a combinar no WhatsApp.</p>
+      <label for="c-pag">Forma de pagamento</label>
+      <input id="c-pag" type="text" placeholder="Cartão, Dinheiro ou Pix">
       <label for="c-obs">Observações (opcional)</label>
-      <input id="c-obs" type="text" placeholder="Ex: data da retirada, forma de pagamento...">
+      <input id="c-obs" type="text" placeholder="Ex: data da retirada, troco para...">
     </div>
     <div class="drawer-rodape">
       <button class="btn" id="finalizar">Enviar pedido no WhatsApp</button>
@@ -482,13 +498,14 @@
         var it = qty[k];
         lines.push("• " + it.n + "x " + it.nome + (it.sub ? " (" + it.sub + ")" : "") + " — " + fmt(it.n * it.preco));
       }
-      var nome = val("c-nome"), tel = val("c-tel"), end = val("c-end"), obs = val("c-obs");
+      var nome = val("c-nome"), tel = val("c-tel"), end = val("c-end"), pag = val("c-pag"), obs = val("c-obs");
       var t = totalItens();
       var msg = "Olá! Gostaria de fazer um pedido no Forno da Dona Rose 🔥:\n" + lines.join("\n");
       msg += "\n\nTotal: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
       if (end) msg += "\nEntrega/Retirada: " + end;
+      if (pag) msg += "\nPagamento: " + pag;
       if (obs) msg += "\nObservações: " + obs;
       if (PIX_CHAVE) msg += "\n\n💳 Pagamento via Pix\nChave: " + PIX_CHAVE + "\nTitular: " + PIX_TITULAR;
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
