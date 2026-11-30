@@ -208,6 +208,10 @@
     <p class="cat-nota">Sabores: chocolate ao leite, branco e pistache 😍</p>
     <div id="chocotones"></div>
 
+    <div class="cat-wrap"><div class="cat">🥤 Refrigerantes</div></div>
+    <p class="cat-nota">Para acompanhar o pedido 🥤</p>
+    <div id="refrigerantes"></div>
+
     <div class="pix" id="pix-box">
       <p class="pix-tit">💳 Pagamento via Pix</p>
       <p class="pix-sub">Faça o pedido, copie a chave e envie o comprovante no WhatsApp ✨</p>
@@ -374,6 +378,7 @@
     render("pasteis", "pasteis", data.pasteis);
     render("paes", "paes", data.paes);
     render("chocotones", "chocotones", data.chocotones);
+    render("refrigerantes", "refrigerantes", data.refrigerantes);
 
     (function () {
       var els = document.querySelectorAll(".reveal");
