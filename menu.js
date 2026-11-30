@@ -1,14 +1,15 @@
 var data = {
   carnesnatal: [
-    ["Ave Natalina Recheada e Decorada", "a partir de", 140],
-    ["Costela Bovina no Bafo", "por kg", 65],
-    ["Pernil Suíno Assado", "a partir de", 90]
+    ["Ave Natalina Recheada e Decorada", "com frutas e alecrim • a partir de 4 kg antes do preparo", 150],
+    ["Pernil Suíno Assado", "R$ 60/kg • a partir de", 90],
+    ["Costela Bovina no Bafo", "R$ 65/kg • a partir de", 85]
   ],
   acompanhamentos: [
-    ["Maionese Cremosa", "500g", 15],
-    ["Arroz à Grega", "500g", 15],
     ["Arroz Branco", "500g", 10],
-    ["Salpicão Especial", "500g", 25],
+    ["Maionese Caseira", "500g", 15],
+    ["Arroz à Grega Especial", "500g", 18],
+    ["Farofa Natalina de Abacaxi com Bacon", "500g", 20],
+    ["Salpicão Natalino", "500g", 25],
     ["Salada de Lentilha", "500g", 25]
   ],
   farofas: [
@@ -17,8 +18,8 @@ var data = {
     ["Farofa de Banana", "500g", 20]
   ],
   sobremesas: [
-    ["Pudim", "clássico cremoso", 30],
-    ["Pavê", "chocolate ou morango", 30],
+    ["Pavê Tradicional", "torta de bolacha • travessa de 1 litro", 50],
+    ["Pudim Tradicional", "leite condensado • 500g", 30],
     ["Chocotone", "tradicional", 30]
   ],
   domingo: [
