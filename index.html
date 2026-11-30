@@ -192,6 +192,14 @@
     <p class="cat-nota">Para acompanhar o almoço 💛</p>
     <div id="domingoacomp"></div>
 
+    <div class="cat-wrap"><div class="cat">🍞 Pães, Bolos e Massas</div></div>
+    <p class="cat-nota">Feitos no forno, com todo carinho 🥰 • bolos: laranja, cenoura, chocolate e milho</p>
+    <div id="paes"></div>
+
+    <div class="cat-wrap"><div class="cat">🎁 Chocotones Artesanais</div></div>
+    <p class="cat-nota">Sabores: chocolate ao leite, branco e pistache 😍</p>
+    <div id="chocotones"></div>
+
     <div class="pix" id="pix-box">
       <p class="pix-tit">💳 Pagamento via Pix</p>
       <p class="pix-sub">Faça o pedido, copie a chave e envie o comprovante no WhatsApp ✨</p>
@@ -354,6 +362,8 @@
     render("sobremesas", "sobremesas", data.sobremesas);
     render("domingo", "domingo", data.domingo);
     render("domingoacomp", "domingoacomp", data.domingoacomp);
+    render("paes", "paes", data.paes);
+    render("chocotones", "chocotones", data.chocotones);
 
     (function () {
       var els = document.querySelectorAll(".reveal");
