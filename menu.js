@@ -27,8 +27,9 @@ var data = {
     ["Costela Bovina no Bafo", "R$ 65/kg • peças a partir de R$ 85", 85]
   ],
   domingoacomp: [
-    ["Arroz", "500g", 10],
-    ["Maionese", "500g", 15]
+    ["Arroz Branco", "500g", 10],
+    ["Maionese Caseira", "500g", 15],
+    ["Farofa Caseira", "500g", 10]
   ],
   pizzas: [
     ["Pizza Artesanal Pré-assada", "média • para assar em casa", 30],
@@ -49,5 +50,11 @@ var data = {
   ],
   chocotones: [
     ["Chocotone Artesanal", "chocolate ao leite, branco ou pistache", 35]
+  ],
+  refrigerantes: [
+    ["Guaraná", "2,5 L", 12],
+    ["Sukita", "2 L", 8],
+    ["Pepsi Black / Pepsi Twist", "2 L", 9],
+    ["Pepsi", "2 L", 9]
   ]
 };
