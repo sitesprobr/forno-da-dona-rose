@@ -22,13 +22,22 @@ var data = {
     ["Chocotone", "tradicional", 30]
   ],
   domingo: [
-    ["Frango Assado Recheado", "farofa de bacon e calabresa", 65],
-    ["Costela no Bafo", "a partir de", 85],
-    ["Outras carnes assadas", "sob encomenda • consultar no WhatsApp 💬", 0]
+    ["Frango Assado Recheado", "farofa de bacon e calabresa • a partir de 2,2 kg", 65],
+    ["Combo Frango Assado + Sukita 2L", "frango recheado + refri", 70],
+    ["Costela Bovina no Bafo", "R$ 65/kg • peças a partir de R$ 85", 85]
   ],
   domingoacomp: [
     ["Arroz", "500g", 10],
     ["Maionese", "500g", 15]
+  ],
+  pizzas: [
+    ["Pizza Artesanal Pré-assada", "média • para assar em casa", 30],
+    ["Pizza Artesanal Pré-assada (pronta)", "média • massa pré-assada, pronta pra consumo", 35],
+    ["Pizza Artesanal Longa Fermentação", "média • assada", 45]
+  ],
+  pasteis: [
+    ["Pastel Frito", "unidade • carne ou frango", 5],
+    ["Bandeja de Pastéis para Fritar", "5 unidades • carne ou frango", 20]
   ],
   paes: [
     ["Pão caseiro cilindrado", "", 9],
