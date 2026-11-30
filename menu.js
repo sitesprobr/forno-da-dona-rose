@@ -32,6 +32,11 @@ var data = {
     ["Maionese Caseira", "500g", 15],
     ["Farofa Caseira", "500g", 10]
   ],
+  lasanhas: [
+    ["Lasanha à Bolonhesa", "1 kg", 58],
+    ["Lasanha de Presunto e Queijo", "1 kg", 50],
+    ["Lasanha de Frango ao Molho Branco", "1 kg", 55]
+  ],
   pizzas: [
     ["Pizza Artesanal Pré-assada", "média • para assar em casa", 30],
     ["Pizza Artesanal Pré-assada (pronta)", "média • massa pré-assada, pronta pra consumo", 35],
