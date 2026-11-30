@@ -18,7 +18,7 @@ var data = {
     ["Farofa de Banana", "banana da terra e tempero caseiro • 500g", 20]
   ],
   sobremesas: [
-    ["Pavê Tradicional", "torta de bolacha • travessa de 1 litro", 50],
+    ["Pavê Tradicional", "torta de bolacha • chocolate ou morango • travessa de 1 litro", 50],
     ["Pudim Tradicional", "leite condensado • 500g", 30],
     ["Chocotone", "tradicional", 30]
   ],
