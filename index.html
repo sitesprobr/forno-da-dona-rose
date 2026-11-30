@@ -72,6 +72,29 @@
     .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent) }
 
+    .natal-banner {
+      position: relative; overflow: hidden; margin: 18px 0 6px; padding: 26px 20px; text-align: center;
+      border-radius: 22px; border: 2px solid var(--gold);
+      background: linear-gradient(160deg, #7a1618 0%, #4a0f10 100%);
+      box-shadow: 0 8px 26px rgba(0,0,0,.45), inset 0 0 0 4px rgba(212,162,74,.18);
+    }
+    .natal-banner::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(60% 50% at 50% 0%, rgba(212,162,74,.28), transparent 70%);
+    }
+    .natal-banner .nb-top { position: relative; font-size: 26px; letter-spacing: 2px; margin: 0 0 6px }
+    .natal-banner .nb-tit {
+      position: relative; font-family: 'Pacifico', cursive; font-size: 40px; line-height: 1.05; margin: 2px 0 6px;
+      background: linear-gradient(90deg, #f3dca0, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.5));
+    }
+    .natal-banner .nb-sub { position: relative; color: #ffe9c7; font-weight: 700; font-size: 15px; margin: 0 0 16px }
+    .natal-banner .nb-btn {
+      position: relative; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      background: linear-gradient(90deg, var(--gold), #f3dca0); color: #5a1414; font-weight: 800; font-size: 15px;
+      padding: 12px 26px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.4);
+    }
+
     .cat {
       font-family: 'Pacifico', cursive; font-size: 30px; color: #fff;
       background: linear-gradient(90deg, var(--accent), var(--accent2)); padding: 8px 26px; border-radius: 999px;
@@ -168,7 +191,14 @@
       <div class="divisor"></div>
     </header>
 
-    <div class="cat-wrap"><div class="cat">🎄 Ceia de Natal</div></div>
+    <div class="natal-banner reveal">
+      <div class="nb-top">🎄 ✨ 🎁 ✨ 🎄</div>
+      <div class="nb-tit">Especial de Natal</div>
+      <p class="nb-sub">Encomendas abertas! Garanta sua ceia com o sabor caseiro da Dona Rose 🥰</p>
+      <a class="nb-btn" href="#ceia-natal">🎄 Ver Ceia de Natal</a>
+    </div>
+
+    <div class="cat-wrap" id="ceia-natal"><div class="cat">🎄 Ceia de Natal</div></div>
     <p class="cat-nota">Carnes especiais • faça já sua encomenda 🎁</p>
     <div id="carnesnatal"></div>
 
