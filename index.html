@@ -64,16 +64,11 @@
       filter: drop-shadow(0 2px 6px rgba(0,0,0,.5));
     }
     .tag { color: #f0d6c6; margin: 8px 0 0; font-weight: 700; letter-spacing: .3px }
-    .aviso-topo {
-      display: inline-block; margin: 14px auto 0; background: rgba(212,162,74,.18); border: 1px solid var(--gold);
-      color: #f3dca0; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 999px;
-      box-shadow: 0 3px 10px rgba(0,0,0,.3);
-    }
     .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent) }
 
     .natal-banner {
-      position: relative; overflow: hidden; margin: 18px 0 6px; padding: 26px 20px; text-align: center;
+      position: relative; overflow: hidden; margin: 18px 0 6px; padding: 24px 20px; text-align: center;
       border-radius: 22px; border: 2px solid var(--gold);
       background: linear-gradient(160deg, #7a1618 0%, #4a0f10 100%);
       box-shadow: 0 8px 26px rgba(0,0,0,.45), inset 0 0 0 4px rgba(212,162,74,.18);
@@ -82,18 +77,20 @@
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background: radial-gradient(60% 50% at 50% 0%, rgba(212,162,74,.28), transparent 70%);
     }
-    .natal-banner .nb-top { position: relative; font-size: 26px; letter-spacing: 2px; margin: 0 0 6px }
+    .natal-banner .nb-top { position: relative; font-size: 24px; letter-spacing: 2px; margin: 0 0 6px }
     .natal-banner .nb-tit {
-      position: relative; font-family: 'Pacifico', cursive; font-size: 40px; line-height: 1.05; margin: 2px 0 6px;
+      position: relative; font-family: 'Pacifico', cursive; font-size: 36px; line-height: 1.05; margin: 2px 0 6px;
       background: linear-gradient(90deg, #f3dca0, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
       filter: drop-shadow(0 2px 6px rgba(0,0,0,.5));
     }
-    .natal-banner .nb-sub { position: relative; color: #ffe9c7; font-weight: 700; font-size: 15px; margin: 0 0 16px }
+    .natal-banner .nb-sub { position: relative; color: #ffe9c7; font-weight: 700; font-size: 14.5px; margin: 0 0 16px }
     .natal-banner .nb-btn {
       position: relative; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
       background: linear-gradient(90deg, var(--gold), #f3dca0); color: #5a1414; font-weight: 800; font-size: 15px;
       padding: 12px 26px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.4);
+      animation: pulsaNb 2.2s ease-in-out infinite;
     }
+    @keyframes pulsaNb { 0%,100% { box-shadow: 0 0 0 0 rgba(212,162,74,.55) } 70% { box-shadow: 0 0 0 12px rgba(212,162,74,0) } }
 
     .cat {
       font-family: 'Pacifico', cursive; font-size: 30px; color: #fff;
@@ -174,7 +171,7 @@
     .lightbox .fechar-lb { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #333; font: 700 22px/1 inherit; cursor: pointer }
 
     @media (prefers-reduced-motion: reduce) {
-      .brilhos, .bar button, .logo { animation: none !important }
+      .brilhos, .bar button, .logo, .natal-banner .nb-btn { animation: none !important }
       .reveal { opacity: 1; transform: none }
     }
   </style>
@@ -187,38 +184,21 @@
       <img class="logo" id="logo" src="logo.png" alt="Forno da Dona Rose">
       <h1 class="titulo">Forno da Dona Rose</h1>
       <p class="tag">🔥 Sabor caseiro feito com carinho!</p>
-      <div class="aviso-topo">🎄 Ceia de Natal — Encomendas Abertas!</div>
       <div class="divisor"></div>
     </header>
 
     <div class="natal-banner reveal">
       <div class="nb-top">🎄 ✨ 🎁 ✨ 🎄</div>
       <div class="nb-tit">Especial de Natal</div>
-      <p class="nb-sub">Encomendas abertas! Garanta sua ceia com o sabor caseiro da Dona Rose 🥰</p>
-      <a class="nb-btn" href="#ceia-natal">🎄 Ver Ceia de Natal</a>
+      <p class="nb-sub">Ceia completa com encomendas abertas! Toque pra ver o cardápio de Natal 🥰</p>
+      <a class="nb-btn" href="natal.html">🎄 Ver Cardápio de Natal</a>
     </div>
-
-    <div class="cat-wrap" id="ceia-natal"><div class="cat">🎄 Ceia de Natal</div></div>
-    <p class="cat-nota">Carnes especiais • faça já sua encomenda 🎁</p>
-    <div id="carnesnatal"></div>
-
-    <div class="cat-wrap"><div class="cat">🥗 Acompanhamentos</div></div>
-    <p class="cat-nota">Acompanhamentos especiais da ceia 💛</p>
-    <div id="acompanhamentos"></div>
-
-    <div class="cat-wrap"><div class="cat">🌽 Farofas Especiais</div></div>
-    <p class="cat-nota">Para completar a mesa 🍽️</p>
-    <div id="farofas"></div>
-
-    <div class="cat-wrap"><div class="cat">🍮 Sobremesas de Natal</div></div>
-    <p class="cat-nota">Para adoçar a ceia ✨</p>
-    <div id="sobremesas"></div>
 
     <div class="cat-wrap"><div class="cat">🍗 Assados de Domingo</div></div>
     <p class="cat-nota">Domingo é dia de frango assado e costela no bafo! 🔥</p>
     <div id="domingo"></div>
 
-    <div class="cat-wrap"><div class="cat">🍚 Acompanhamentos de Domingo</div></div>
+    <div class="cat-wrap"><div class="cat">🍚 Acompanhamentos</div></div>
     <p class="cat-nota">Para acompanhar o almoço 💛</p>
     <div id="domingoacomp"></div>
 
@@ -272,7 +252,7 @@
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="drawer" aria-label="Resumo do pedido">
     <div class="drawer-topo">
-      <h3>Seu pedido 🎄</h3>
+      <h3>Seu pedido 🔥</h3>
       <button class="drawer-fechar" id="fechar" aria-label="Fechar">✕</button>
     </div>
     <div class="drawer-itens" id="carrinho-itens"></div>
@@ -339,8 +319,8 @@
     (function () {
       var box = document.getElementById("brilhos");
       if (!box) return;
-      var emojis = ["❄️", "✨", "🎄", "⭐", "🔥"];
-      for (var i = 0; i < 18; i++) {
+      var emojis = ["🔥", "✨", "🍕", "⭐", "🥐"];
+      for (var i = 0; i < 16; i++) {
         var s = document.createElement("span");
         s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
         s.style.left = Math.random() * 100 + "vw";
@@ -398,10 +378,6 @@
       });
     }
 
-    render("carnesnatal", "carnesnatal", data.carnesnatal);
-    render("acompanhamentos", "acompanhamentos", data.acompanhamentos);
-    render("farofas", "farofas", data.farofas);
-    render("sobremesas", "sobremesas", data.sobremesas);
     render("domingo", "domingo", data.domingo);
     render("domingoacomp", "domingoacomp", data.domingoacomp);
     render("pizzas", "pizzas", data.pizzas);
