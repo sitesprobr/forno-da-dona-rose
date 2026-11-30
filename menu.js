@@ -29,5 +29,16 @@ var data = {
   domingoacomp: [
     ["Arroz", "500g", 10],
     ["Maionese", "500g", 15]
+  ],
+  paes: [
+    ["Pão caseiro cilindrado", "", 9],
+    ["Grostoli caseiro", "bandeja de 350g", 12],
+    ["Bolo caseiro", "laranja, cenoura, chocolate ou milho", 20],
+    ["Macarrão caseiro", "450g", 9],
+    ["Kanelboller", "pão doce norueguês • unidade", 8],
+    ["Kanelboller", "bandeja com 2 unidades", 12]
+  ],
+  chocotones: [
+    ["Chocotone Artesanal", "chocolate ao leite, branco ou pistache", 35]
   ]
 };
