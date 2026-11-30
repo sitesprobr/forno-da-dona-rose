@@ -14,8 +14,8 @@ var data = {
   ],
   farofas: [
     ["Farofa Tradicional", "500g", 20],
-    ["Farofa de Abacaxi", "500g", 20],
-    ["Farofa de Banana", "500g", 20]
+    ["Farofa de Abacaxi", "agridoce especial • 500g", 20],
+    ["Farofa de Banana", "banana da terra e tempero caseiro • 500g", 20]
   ],
   sobremesas: [
     ["Pavê Tradicional", "torta de bolacha • travessa de 1 litro", 50],
