@@ -165,23 +165,19 @@
     <header>
       <a class="voltar" href="index.html">← Voltar ao cardápio</a>
       <img class="logo" id="logo" src="logo.png" alt="Forno da Dona Rose">
-      <h1 class="titulo">🎄 Especial de Natal</h1>
+      <h1 class="titulo">🎄 Cardápio de Natal</h1>
       <p class="tag">Forno da Dona Rose • sabor caseiro feito com carinho</p>
       <div class="aviso-topo">🎁 Encomendas Abertas!</div>
       <div class="divisor"></div>
     </header>
 
-    <div class="cat-wrap"><div class="cat">🎄 Ceia de Natal</div></div>
+    <div class="cat-wrap"><div class="cat">🍗 Carnes Assadas</div></div>
     <p class="cat-nota">Carnes especiais • faça já sua encomenda 🎁</p>
     <div id="carnesnatal"></div>
 
     <div class="cat-wrap"><div class="cat">🥗 Acompanhamentos</div></div>
     <p class="cat-nota">Acompanhamentos especiais da ceia 💛</p>
     <div id="acompanhamentos"></div>
-
-    <div class="cat-wrap"><div class="cat">🌽 Farofas Especiais</div></div>
-    <p class="cat-nota">Para completar a mesa 🍽️</p>
-    <div id="farofas"></div>
 
     <div class="cat-wrap"><div class="cat">🍮 Sobremesas de Natal</div></div>
     <p class="cat-nota">Para adoçar a ceia ✨</p>
@@ -206,7 +202,7 @@
     </div>
 
     <div class="info">
-      <p>🎄 Monte sua ceia e chame no WhatsApp!</p>
+      <p>🎄 Sabores especiais para tornar sua ceia ainda mais deliciosa!</p>
       <p id="insta-wrap" style="display:none">Instagram: <a id="insta-link" href="#" target="_blank" rel="noopener"></a></p>
       <a class="zap" id="zap-link" href="#" target="_blank" rel="noopener">💬 Encomendar no WhatsApp</a>
     </div>
@@ -255,7 +251,7 @@
 
     (function () {
       var z = document.getElementById("zap-link");
-      z.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Vim pelo Especial de Natal do Forno da Dona Rose 🎄 e gostaria de encomendar.");
+      z.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Vim pelo Cardápio de Natal do Forno da Dona Rose 🎄 e gostaria de encomendar.");
       if (INSTA) {
         document.getElementById("insta-wrap").style.display = "";
         var il = document.getElementById("insta-link");
@@ -345,7 +341,6 @@
 
     render("carnesnatal", "carnesnatal", data.carnesnatal);
     render("acompanhamentos", "acompanhamentos", data.acompanhamentos);
-    render("farofas", "farofas", data.farofas);
     render("sobremesas", "sobremesas", data.sobremesas);
 
     (function () {
@@ -425,7 +420,7 @@
       }
       var nome = val("c-nome"), tel = val("c-tel"), obs = val("c-obs");
       var t = totalItens();
-      var msg = "Olá! Gostaria de encomendar pelo Especial de Natal do Forno da Dona Rose 🎄:\n" + lines.join("\n");
+      var msg = "Olá! Gostaria de encomendar pelo Cardápio de Natal do Forno da Dona Rose 🎄:\n" + lines.join("\n");
       msg += "\n\nTotal: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
